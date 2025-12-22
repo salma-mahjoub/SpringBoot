@@ -12,7 +12,6 @@ public interface IFoyer {
     void removeFoyer (long idFoyer);
     public Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, long idUniversite) ;
 
-    public Foyer ajouterFoyerEtAffecterAUniversite2(Foyer foyer, long idUniversite) ;
 
 
 }

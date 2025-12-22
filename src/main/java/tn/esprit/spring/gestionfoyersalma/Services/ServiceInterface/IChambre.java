@@ -24,7 +24,6 @@ public interface IChambre {
     List<Chambre> getChambresParNomUniversite(String nomUniversite);
     List<Chambre> getChambresParBlocEtType(long idBloc, TypeChambre typeC);
 
-    List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(LocalDate anneeUniversitaire, String nomUniversite);
 
 
     List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(

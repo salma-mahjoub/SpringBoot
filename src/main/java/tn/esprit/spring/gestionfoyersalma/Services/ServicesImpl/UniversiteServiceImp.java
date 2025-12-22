@@ -57,16 +57,12 @@ public class UniversiteServiceImp implements IUniversite {
         Universite universite = universiteRepository.findById(idUniversite)
                 .orElse(null);
 
-        Foyer foyer = universite.getFoyer();
         universite.setFoyer(null);
 
-        foyer.setUniversite(null);
-        foyerRepository.save(foyer);
 
         // Sauvegarder l'université
-        Universite updated = universiteRepository.save(universite);
+        return universiteRepository.save(universite);
 
-        return updated;
     }
 
 }

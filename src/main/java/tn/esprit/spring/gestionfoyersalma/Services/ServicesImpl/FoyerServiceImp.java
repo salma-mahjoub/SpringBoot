@@ -48,15 +48,12 @@ public class FoyerServiceImp implements IFoyer {
     public Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, long idUniversite) {
         // Récupérer l'université
         Universite universite = universiteRepository.findById(idUniversite)
-                .orElseThrow(() -> new RuntimeException("Université introuvable"));
+                .orElse(null);
 
-        // Lier chaque bloc au foyer
-        if (foyer.getBlocs() != null) {
-            for (Bloc bloc : foyer.getBlocs()) {
-                bloc.setFoyer(foyer);
-            }
+        // IMPORTANT : fixer la relation côté propriétaire
+        for (Bloc bloc : foyer.getBlocs()) {
+            bloc.setFoyer(foyer);
         }
-
         // Sauvegarder le foyer avec les blocs encapsulés
         Foyer savedFoyer = foyerRepository.save(foyer);
 
@@ -67,17 +64,5 @@ public class FoyerServiceImp implements IFoyer {
         return savedFoyer;
     }
 
-    @Override
-    public Foyer ajouterFoyerEtAffecterAUniversite2(Foyer foyer, long idUniversite) {
-        Universite universite = universiteRepository.findById(idUniversite).orElse(null);
-        Foyer savedFoyer = foyerRepository.save(foyer); //Ajouter foyer et bloc
-        for (Bloc bloc : savedFoyer.getBlocs()) {
-            bloc.setFoyer(savedFoyer);
-            blocRepository.save(bloc);
-        }
-        universite.setFoyer(savedFoyer);
-        universiteRepository.save(universite);
 
-        return null;
-    }
 }

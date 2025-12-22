@@ -9,9 +9,11 @@ public interface IReservation {
     List<Reservation> retrieveAllReservation();
     Reservation updateReservation (Reservation res);
     Reservation retrieveReservation (String idReservation);
-    public Reservation ajouterReservation (long idChambre, long cinEtudiant) ;
-    Reservation annulerReservation(long cinEtudiant);
+    Reservation ajouterReservation (long idChambre, long cinEtudiant) ;
+
+    Reservation annulerReservation (long cinEtudiant) ;
 
 
-    List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(LocalDate anneeUniversitaire, String nomUniversite);
+
+
 }

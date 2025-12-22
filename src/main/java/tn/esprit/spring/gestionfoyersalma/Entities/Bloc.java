@@ -20,10 +20,10 @@ public class Bloc {
     long idBloc;
     String nomBloc;
     long capaciteBloc;
+
     @JsonIgnore
-    @ManyToOne
-@ToString.Exclude
-    @JoinColumn(name = "idFoyer")
+    @ManyToOne(cascade = CascadeType.ALL)
+    @ToString.Exclude
     Foyer foyer;
     @ToString.Exclude
 

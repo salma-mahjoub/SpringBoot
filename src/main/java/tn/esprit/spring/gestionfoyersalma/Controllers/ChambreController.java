@@ -47,15 +47,13 @@ public class ChambreController {
         return chambreService.getChambresByTypeCAndBlocFoyerCapaciteFoyer(type, capacite);
     }
     @PutMapping("/affecterChambresABloc/{idBloc}")
-    public ResponseEntity<?> affecterChambresABloc(
+    public List<Chambre> affecterChambresABloc(
             @PathVariable long idBloc,
             @RequestBody List<Long> idChambres) {
-        try {
-            List<Chambre> chambres = chambreService.affecterChambresABloc(idChambres, idBloc);
-            return ResponseEntity.ok(chambres);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
+
+            return chambreService.affecterChambresABloc(idChambres, idBloc);
+
+
     }
     @PutMapping("/affecterChambresABloc2/{idBloc}")
     public Bloc affecterChambresABloc2(@RequestBody List<Long> idChambres, @PathVariable long idBloc) {

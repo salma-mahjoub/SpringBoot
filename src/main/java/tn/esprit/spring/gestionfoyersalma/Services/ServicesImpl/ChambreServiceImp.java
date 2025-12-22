@@ -52,7 +52,7 @@ public class ChambreServiceImp implements IChambre {
     public List<Chambre> affecterChambresABloc(List<Long> idChambres, long idBloc) {
         // Récupérer le bloc
         Bloc bloc = blocRepository.findById(idBloc)
-                .orElseThrow(() -> new RuntimeException("Bloc non trouvé avec ID : " + idBloc));
+                .orElse(null);
 
         // Récupérer les chambres
         List<Chambre> chambres = chambreRepository.findAllById(idChambres);
@@ -99,11 +99,7 @@ public class ChambreServiceImp implements IChambre {
         // OU Solution JPQL
         // return chambreRepository.findChambresByBlocAndTypeJPQL(idBloc, typeC);
     }
-    @Override
-    public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(LocalDate anneeUniversitaire, String nomUniversite) {
-        // Appel du repository ReservationRepository
-        return reservationRepository.findReservationsByAnneeAndUniversite(anneeUniversitaire, nomUniversite);
-    }
+
 
     @Override
     public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(

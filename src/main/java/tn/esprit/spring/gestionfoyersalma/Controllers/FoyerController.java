@@ -41,8 +41,5 @@ public class FoyerController {
     public Foyer addFoyerAndAssignToUniversity(@RequestBody Foyer foyer, @PathVariable long idUniversite) {
         return foyerService.ajouterFoyerEtAffecterAUniversite(foyer, idUniversite);
     }
-    @PostMapping("/addWithUniversity2/{idUniversite}")
-    public Foyer ajouterFoyerEtAffecterAUniversite2(@RequestBody Foyer foyer, @PathVariable long idUniversite) {
-        return foyerService.ajouterFoyerEtAffecterAUniversite2(foyer, idUniversite);
-    }
+
 }

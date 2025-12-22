@@ -36,16 +36,10 @@ public class ReservationController {
 
         return reservationService.ajouterReservation(idChambre, cinEtudiant);
     }
+
     @PutMapping("/annuler/{cinEtudiant}")
     public Reservation annulerReservation(@PathVariable long cinEtudiant) {
         return reservationService.annulerReservation(cinEtudiant);
-    }
-    @GetMapping("/parAnneeEtUniversite")
-    public List<Reservation> getReservationParAnneeEtUniversite(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate anneeUniversitaire,
-            @RequestParam String nomUniversite) {
-
-        return reservationService.getReservationParAnneeUniversitaireEtNomUniversite(anneeUniversitaire, nomUniversite);
     }
 
 

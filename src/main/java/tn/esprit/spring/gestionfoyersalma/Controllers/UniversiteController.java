@@ -41,25 +41,17 @@ public class UniversiteController {
     }
 
     @PutMapping("/affecterFoyerAUniversite/{idFoyer}/{nomUniversite}")
-    public ResponseEntity<?> affecterFoyerAUniversite(
-            @PathVariable long idFoyer,
-            @PathVariable String nomUniversite) {
-        try {
-            Universite u = universiteService.affecterFoyerAUniversite(idFoyer, nomUniversite);
-            return ResponseEntity.ok(u);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body(e.getMessage());
-        }
+    public Universite affecterFoyerAUniversite(
+            @PathVariable ("idFoyer") long idFoyer,
+            @PathVariable ("nomUniversite")  String nomUniversite) {
+
+            return universiteService.affecterFoyerAUniversite(idFoyer, nomUniversite);
+
     }
     @PutMapping("/desaffecterFoyerAUniversite/{idUniversite}")
-    public ResponseEntity<?> desaffecterFoyerAUniversite(@PathVariable long idUniversite) {
-        try {
-            Universite u = universiteService.desaffecterFoyerAUniversite(idUniversite);
-            return ResponseEntity.ok(u);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
+    public Universite desaffecterFoyerAUniversite(@PathVariable ("idUniversite") long idUniversite) {
+        return universiteService.desaffecterFoyerAUniversite(idUniversite);
+
     }
 
 

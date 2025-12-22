@@ -25,10 +25,11 @@ public class Reservation implements Serializable {
     boolean estValide;
     @ToString.Exclude
 
-    @ManyToMany(mappedBy = "reservations")
+    @ManyToMany
     List<Etudiant> etudiants;
-    @ToString.Exclude
 
-    @ManyToMany(mappedBy = "reservations")
-    List<Chambre> chambres;
+    @ManyToOne
+    Chambre chambre;
+
+
 }

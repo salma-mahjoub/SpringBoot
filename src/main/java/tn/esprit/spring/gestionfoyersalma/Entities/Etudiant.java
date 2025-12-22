@@ -25,11 +25,6 @@ public class Etudiant {
     Date dateNaissance;
     @ToString.Exclude
 
-    @ManyToMany
-    @JoinTable(
-            name = "etudiant_reservation",
-            joinColumns = @JoinColumn(name = "idEtudiant"),
-            inverseJoinColumns = @JoinColumn(name = "idReservation")
-    )
+    @ManyToMany(mappedBy = "etudiants")
     List<Reservation> reservations;
 }

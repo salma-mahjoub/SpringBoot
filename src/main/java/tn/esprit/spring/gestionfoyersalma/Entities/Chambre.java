@@ -24,15 +24,11 @@ public class Chambre {
     @ToString.Exclude
 
     @ManyToOne
-    @JoinColumn(name = "idBloc")
     Bloc bloc;
     @ToString.Exclude
 
-    @ManyToMany
-    @JoinTable(
-            name = "chambre_reservation",
-            joinColumns = @JoinColumn(name = "idChambre"),
-            inverseJoinColumns = @JoinColumn(name = "idReservation")
-    )
+    @OneToMany
     List<Reservation> reservations;
+
+
 }
