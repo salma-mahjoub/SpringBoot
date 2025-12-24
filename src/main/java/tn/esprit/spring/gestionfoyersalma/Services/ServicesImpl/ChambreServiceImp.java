@@ -48,27 +48,10 @@ public class ChambreServiceImp implements IChambre {
     public List<Chambre> getChambresByTypeCAndBlocFoyerCapaciteFoyer(TypeChambre type, long capacite) {
         return chambreRepository.findByTypeCAndBlocFoyerCapaciteFoyer(type, capacite);
     }
-    @Override
-    public List<Chambre> affecterChambresABloc(List<Long> idChambres, long idBloc) {
-        // Récupérer le bloc
-        Bloc bloc = blocRepository.findById(idBloc)
-                .orElse(null);
 
-        // Récupérer les chambres
-        List<Chambre> chambres = chambreRepository.findAllById(idChambres);
-
-
-        // Affecter le bloc à chaque chambre
-        for (Chambre chambre : chambres) {
-            chambre.setBloc(bloc);
-        }
-
-        // Sauvegarder toutes les chambres
-        return chambreRepository.saveAll(chambres);
-    }
 
     @Override
-    public Bloc affecterChambresABloc2(List<Long> idChambres, long idBloc) {
+    public Bloc affecterChambresABloc(List<Long> idChambres, long idBloc) {
         Bloc bloc = blocRepository.findById(idBloc).orElse(null);
         List<Chambre> chambres = chambreRepository.findByNumeroChambreIn(idChambres);
         for (Chambre chambre : chambres) {

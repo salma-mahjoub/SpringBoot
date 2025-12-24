@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import tn.esprit.spring.gestionfoyersalma.Entities.Bloc;
 import tn.esprit.spring.gestionfoyersalma.Entities.Chambre;
+import tn.esprit.spring.gestionfoyersalma.Entities.Reservation;
 import tn.esprit.spring.gestionfoyersalma.Entities.TypeChambre;
 
 import java.time.LocalDate;
@@ -14,6 +15,7 @@ public interface ChambreRepository extends JpaRepository<Chambre,Long> {
     List<Chambre> findByTypeCAndBlocFoyerCapaciteFoyer(TypeChambre typeC, long capaciteFoyer);
     List <Chambre> findByNumeroChambreIn(List<Long> numChambre);
     List<Chambre> findByBlocIdBloc(long idBloc);
+    Chambre findByReservationsContains(Reservation reservation);
     /// Diapo 20
     //Méthode 1 : Keywords
     List<Chambre> findByBlocIdBlocAndTypeC(long idBloc, TypeChambre typeC);

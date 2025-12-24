@@ -36,11 +36,12 @@ public class ReservationController {
 
         return reservationService.ajouterReservation(idChambre, cinEtudiant);
     }
-
     @PutMapping("/annuler/{cinEtudiant}")
     public Reservation annulerReservation(@PathVariable long cinEtudiant) {
         return reservationService.annulerReservation(cinEtudiant);
     }
+
+
 
 
 }

@@ -47,7 +47,7 @@ public class ChambreController {
         return chambreService.getChambresByTypeCAndBlocFoyerCapaciteFoyer(type, capacite);
     }
     @PutMapping("/affecterChambresABloc/{idBloc}")
-    public List<Chambre> affecterChambresABloc(
+    public Bloc affecterChambresABloc(
             @PathVariable long idBloc,
             @RequestBody List<Long> idChambres) {
 
@@ -55,10 +55,7 @@ public class ChambreController {
 
 
     }
-    @PutMapping("/affecterChambresABloc2/{idBloc}")
-    public Bloc affecterChambresABloc2(@RequestBody List<Long> idChambres, @PathVariable long idBloc) {
-        return chambreService.affecterChambresABloc2(idChambres, idBloc);
-    }
+
     @GetMapping("/parUniversite/{nomUniversite}")
     public List<Chambre> getChambresParNomUniversite(@PathVariable String nomUniversite) {
         return chambreService.getChambresParNomUniversite(nomUniversite);

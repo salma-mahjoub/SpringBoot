@@ -45,10 +45,11 @@ public class ReservationServiceImp implements IReservation {
 
 
 
-        String numeroChambre =chambre.getNumeroChambre()+"-"+
+        String numeroReservation =chambre.getNumeroChambre()+"-"+
                 chambre.getBloc().getNomBloc()+"-"+ LocalDate.now().getYear();
         Reservation res = Reservation.builder().
-                idReservation(numeroChambre).
+                idReservation(numeroReservation).
+                anneeUniversitaire(LocalDate.now()).
                 estValide(true).
                 etudiants(new ArrayList<>()).build();
         reservationRepository.save(res);
@@ -58,27 +59,30 @@ public class ReservationServiceImp implements IReservation {
 
         chambre.getReservations().add(res);
         chambreRepository.save(chambre);
-        return null;
+        return res;
     }
 
     @Override
     public Reservation annulerReservation(long cinEtudiant) {
-        Etudiant e = etudiantRepository.findByCin(cinEtudiant);
-        Reservation reservation = reservationRepository.findByEtudiants(e);
+
+        Etudiant etudiant = etudiantRepository.findByCin(cinEtudiant);
 
 
-        // 1. Mettre à jour l'état de la réservation
+        Reservation reservation = reservationRepository.findByEtudiants(etudiant);
+
         reservation.setEstValide(false);
 
-        // 2. Désaffecter l'étudiant
-        reservation.getEtudiants().removeIf(etudiant -> etudiant.getCin() == cinEtudiant);
+        reservation.getEtudiants().remove(etudiant);
 
-        // 3. Désaffecter la chambre et mettre à jour sa capacité
-        if (reservation.getChambre() != null) {
-            Chambre chambre = reservation.getChambre();
-            reservation.setChambre(null);
+        Chambre chambre = chambreRepository.findByReservationsContains(reservation);
+
+        if (chambre != null) {
+            chambre.getReservations().remove(reservation);
+
+            chambreRepository.save(chambre);
         }
 
         return reservationRepository.save(reservation);
     }
+
 }

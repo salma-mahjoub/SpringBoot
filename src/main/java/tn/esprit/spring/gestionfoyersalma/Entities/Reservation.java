@@ -28,8 +28,7 @@ public class Reservation implements Serializable {
     @ManyToMany
     List<Etudiant> etudiants;
 
-    @ManyToOne
-    Chambre chambre;
+
 
 
 }
